@@ -462,10 +462,10 @@ export async function isHostExists(hostname: string): Promise<HostReachableResul
     try {
         const { address } = await dns.lookup(hostname);
         const result = await isHostReachable(hostname, address, 443);
-        logger.info(`Host ${hostname} exists.`);
+        logger.info(`Host ${JSON.stringify(hostname)} exists.`);
         return result;
     } catch (error) {
-        const message = `Error resolving hostname ${hostname}: ${error}`;
+        const message = `Error resolving hostname ${JSON.stringify(hostname)}: ${JSON.stringify(error)}`;
         logger.error(message);
         return { status:HttpStatusCode.NotFound, isHostExists: false, message };  //Return consistent structure
     }    
@@ -514,17 +514,17 @@ export const pushRepo = async (hostName: string, privateToken: string, namespace
 
         /* Clone or reuse template repo **/
         if (fs.existsSync(VERACODE_ORG_DIR)) {
-            logger.info(`Host - ${hostName}, Reusing ${veracodeSourceProjectName} repo at ${VERACODE_ORG_DIR}, pulling latest changes...`);
+            logger.info(`Host - ${JSON.stringify(hostName)}, Reusing ${JSON.stringify(veracodeSourceProjectName)} repo at ${JSON.stringify(VERACODE_ORG_DIR)}, pulling latest changes...`);
             const templateGit = simpleGit(VERACODE_ORG_DIR);
             await templateGit.fetch();
             await templateGit.reset(["--hard", "origin/main"]);
         } else {
-            logger.info(`Host - ${hostName}, Cloning ${veracodeSourceProjectName} repo into ${VERACODE_ORG_DIR}`);
+            logger.info(`Host - ${JSON.stringify(hostName)}, Cloning ${JSON.stringify(veracodeSourceProjectName)} repo into ${JSON.stringify(VERACODE_ORG_DIR)}`);
             await git.clone(geImportUrl, VERACODE_ORG_DIR, ["--depth=1"]);
         }
 
         // Clone the target repo
-        logger.info(`Cloning target repo from ${namespacePath} group for host ${hostName} into ${TARGET_DIR}`);
+        logger.info(`Cloning target repo from ${JSON.stringify(namespacePath)} group for host ${JSON.stringify(hostName)} into ${JSON.stringify(TARGET_DIR)}`);
         await git.clone(targetRepo, TARGET_DIR);
         const repoGit = simpleGit(TARGET_DIR);
 
@@ -550,7 +550,7 @@ export const pushRepo = async (hostName: string, privateToken: string, namespace
                     const destPath = path.join(TARGET_DIR, file);
 
                     await fs.copy(srcPath, destPath, {overwrite: true});
-                    logger.info(`Synced ${file} from template to ${veracodeProjectName} for ${namespacePath} group of ${hostName} host.`);
+                    logger.info(`Synced ${JSON.stringify(file)} from template to ${JSON.stringify(veracodeProjectName)} for ${JSON.stringify(namespacePath)} group of ${JSON.stringify(hostName)} host.`);
                 })
         );
 
@@ -567,7 +567,7 @@ export const pushRepo = async (hostName: string, privateToken: string, namespace
         await repoGit.commit("Sync workflow files");
 
         await repoGit.push("origin", "main");
-        logger.info(`Repo updated and pushed to ${namespacePath} for the hostName ${hostName}`);
+        logger.info(`Repo updated and pushed to ${JSON.stringify(namespacePath)} for the hostName ${JSON.stringify(hostName)}`);
 
     } catch (error) {
         if (error instanceof Error) {
@@ -589,9 +589,9 @@ export const pushRepo = async (hostName: string, privateToken: string, namespace
     } finally {
         try {
             await fs.rm(TARGET_DIR, {recursive: true, force: true});
-            logger.info(`Host - ${hostName}, Cleaned up ${TARGET_DIR} for ${namespacePath} group.`);
+            logger.info(`Host - ${JSON.stringify(hostName)}, Cleaned up ${JSON.stringify(TARGET_DIR)} for ${JSON.stringify(namespacePath)} group.`);
         } catch (cleanupError) {
-            logger.warn(`Host - ${hostName}, Cleanup failed for ${TARGET_DIR} for ${namespacePath} group.`, cleanupError)
+            logger.warn(`Host - ${JSON.stringify(hostName)}, Cleanup failed for ${JSON.stringify(TARGET_DIR)} for ${JSON.stringify(namespacePath)} group.`, JSON.stringify(cleanupError))
         }
     }
 

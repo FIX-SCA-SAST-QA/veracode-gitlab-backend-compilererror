@@ -24,7 +24,7 @@ export const createAndImportVeracodeProject = async (hostName: string, accessTok
         const response = await RestUtil.post(url, payload, headers);
         return response;
     } catch (error) {
-        logger.error(`Error while calling the create project api for ${groupPath} group to create ${veracodeRepoName} project`, error);
+        logger.error(`Error while calling the create project api for ${JSON.stringify(groupPath)} group to create ${JSON.stringify(veracodeRepoName)} project`, JSON.stringify(error));
         return {
             status: HttpStatusCode.InternalServerError,
             data: null,
@@ -52,7 +52,7 @@ export const createVeracodeProject = async (hostName: string, accessToken: strin
         const response = await RestUtil.post(url, payload, headers);
         return response;
     } catch (error) {
-        logger.error(`Error while calling the create project api for ${groupPath} group to create ${veracodeRepoName} project for ${hostName}`, error);
+        logger.error(`Error while calling the create project api for ${JSON.stringify(groupPath)} group to create ${JSON.stringify(veracodeRepoName)} project for ${JSON.stringify(hostName)}`, JSON.stringify(error));
         return {
             status: HttpStatusCode.InternalServerError,
             data: null,
@@ -79,7 +79,7 @@ export const updateVeracodeProject = async (hostName: string, accessToken: strin
         return response;
     }
     catch (error) {
-        logger.error(`Error while calling the update project api for ${groupPath} group to update ${veracodeRepoName} project`, error);
+        logger.error(`Error while calling the update project api for ${JSON.stringify(groupPath)} group to update ${JSON.stringify(veracodeRepoName)} project`, JSON.stringify(error));
         return {
             status: HttpStatusCode.InternalServerError,
             data: null,
@@ -107,7 +107,7 @@ export const setPipelineVarOnProject = async (hostName: string, accessToken: str
         return response;
     }
     catch (error) {
-        logger.error(`Error while calling the set project pipeline variable for ${projectPath} project to create ${varKey} variable`, error);
+        logger.error(`Error while calling the set project pipeline variable for ${JSON.stringify(projectPath)} project to create ${JSON.stringify(varKey)} variable`, JSON.stringify(error));
         return {
             status: HttpStatusCode.InternalServerError,
             data: null,
@@ -129,7 +129,7 @@ export const createWebhook = async (hostName: string, accessToken: string, group
         return response;
     }
     catch (error) {
-        logger.error(`Error while calling the hook api for ${groupPath} group`, error);
+        logger.error(`Error while calling the hook api for ${JSON.stringify(groupPath)} group`, JSON.stringify(error));
         return {
             status: HttpStatusCode.InternalServerError,
             data: null,
@@ -151,7 +151,7 @@ export const fetchGitlabUser = async (hostName: string, accessToken: string) => 
         return response;
     }
     catch (error) {
-        logger.error(`Error while calling the user api for analytics_host: ${hostName}`, error);
+        logger.error(`Error while calling the user api for analytics_host: ${JSON.stringify(hostName)}`, JSON.stringify(error));
         return {
             status: HttpStatusCode.InternalServerError,
             data: null,
@@ -185,7 +185,7 @@ export const fetchAllGroups = async (hostName: string, accessToken: string, user
         url += `&order_by=${orderBy}`;
     }
     
-    logger.info(`fetchAllGroups url : ${url} for analytics_host: ${hostName}`);
+    logger.info(`fetchAllGroups url : ${JSON.stringify(url)} for analytics_host: ${JSON.stringify(hostName)}`);
 
     const headers = {
         Authorization: `Bearer ${accessToken}`,
@@ -199,8 +199,8 @@ export const fetchAllGroups = async (hostName: string, accessToken: string, user
         return response;
     }
     catch (error) {
-        console.log(error)
-        logger.error(`Error while calling the groups api for the ${userName} user for analytics_host: ${hostName}`, error);
+        console.log(JSON.stringify(error))
+        logger.error(`Error while calling the groups api for the ${JSON.stringify(userName)} user for analytics_host: ${JSON.stringify(hostName)}`, JSON.stringify(error));
         return {
             status: HttpStatusCode.InternalServerError,
             data: null,
@@ -211,7 +211,7 @@ export const fetchAllGroups = async (hostName: string, accessToken: string, user
 
 
 export const updateWebhookHeader = async (hostName: string, privateToken: string, groupId: number, hookId: number, hookRequest: any) => {
-    logger.info(`Started PAT Update on ${groupId} for Webhook ${hookId}.`);
+    logger.info(`Started PAT Update on ${JSON.stringify(groupId)} for Webhook ${JSON.stringify(hookId)}.`);
     const url = `https://${hostName}/api/v4/groups/${groupId}/hooks/${hookId}`;
     const headers = {
         Authorization: `Bearer ${privateToken}`,
@@ -222,7 +222,7 @@ export const updateWebhookHeader = async (hostName: string, privateToken: string
         const result = await RestUtil.put(url, hookRequest, headers);
         return result;
     } catch (error) {
-        logger.error(`Error while calling the group api for group Id ${groupId} & hook ID ${hookId}.`, error);
+        logger.error(`Error while calling the group api for group Id ${JSON.stringify(groupId)} & hook ID ${JSON.stringify(hookId)}.`, JSON.stringify(error));
         return {
             status: HttpStatusCode.InternalServerError,
             data: null,
@@ -232,7 +232,7 @@ export const updateWebhookHeader = async (hostName: string, privateToken: string
 }
 
 export const updatePipelineVarOnProject = async (hostName: string, privateToken: string, projectId: any, pipelineVariableKey: string, pipelineVariableValue: any) => {
-    logger.info(`Started Veracode Credential Update for ${projectId} for ${pipelineVariableKey} for ${hostName} host.`);
+    logger.info(`Started Veracode Credential Update for ${JSON.stringify(projectId)} for ${JSON.stringify(pipelineVariableKey)} for ${JSON.stringify(hostName)} host.`);
     const url = `https://${hostName}/api/v4/projects/${projectId}/variables/${pipelineVariableKey}`;
     const headers = {
         Authorization: `Bearer ${privateToken}`,
@@ -245,7 +245,7 @@ export const updatePipelineVarOnProject = async (hostName: string, privateToken:
         const result = await RestUtil.put(url, payload, headers);
         return result;
     } catch (error) {
-        logger.error(`Error while calling the project api for ${projectId}.`, error);
+        logger.error(`Error while calling the project api for ${JSON.stringify(projectId)}.`, JSON.stringify(error));
         return {
             status: HttpStatusCode.InternalServerError,
             data: null,
@@ -267,7 +267,7 @@ export const deleteProject = async (hostName: string, accessToken: string, proje
         return response;
     }
     catch (error) {
-        logger.error(`Error while calling the delete project api to delete ${projectId} project for analytics_host: ${hostName}`, error);
+        logger.error(`Error while calling the delete project api to delete ${JSON.stringify(projectId)} project for analytics_host: ${JSON.stringify(hostName)}`, JSON.stringify(error));
         return {
             status: HttpStatusCode.InternalServerError,
             data: null,
@@ -289,7 +289,7 @@ export const deleteWebhook = async (hostName: string, accessToken: string, group
         return response;
     }
     catch (error) {
-        logger.error(`Error while calling the delete webhook api to delete ${webhookId} webhook for analytics_host: ${hostName}`, error);
+        logger.error(`Error while calling the delete webhook api to delete ${JSON.stringify(webhookId)} webhook for analytics_host: ${JSON.stringify(hostName)}`, JSON.stringify(error));
         return {
             status: HttpStatusCode.InternalServerError,
             data: null,
@@ -311,7 +311,7 @@ export const getProjectByPath = async (hostName: string, accessToken: string, gr
         return response;
     }
     catch (error) {
-        logger.error(`Error while calling the get project api by path ${groupPath}/${projectPath}`, error);
+        logger.error(`Error while calling the get project api by path ${JSON.stringify(groupPath)}/${JSON.stringify(projectPath)}`, JSON.stringify(error));
         return {
             status: '500',
             data: null,
