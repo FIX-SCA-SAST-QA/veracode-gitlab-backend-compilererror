@@ -12,7 +12,7 @@ PRINCIPAL_SECRET_OR_PUBLIC_KEY=secret
 
 # MongoDB url (mongoose does not always like to connect using "localhost" so use "127.0.0.1")
 MONGO_DB_URL=mongodb://127.0.0.1:27017
-# example for secured DB
+# example for secured DB Test
 # MONGO_DB_URL=mongodb://<user>:<pw>@127.0.0.1:27017?authMechanism=DEFAULT&authSource=admin
 MONGO_DB_NAME=gitlabIntegration
 ```
