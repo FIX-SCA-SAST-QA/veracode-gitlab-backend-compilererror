@@ -29,19 +29,23 @@ export const logger:Logger = createLogger({
 });
 
 const logMessage = (level:string = 'info', message:any, metadata:any = {}) => {
+  // Sanitize message to prevent log injection attacks
+  const sanitizedMessage = typeof message === 'string' ? JSON.stringify(message) : JSON.stringify(message);
+  const sanitizedMetadata = JSON.stringify(metadata);
+
   switch (level.toLowerCase()) {
     case 'debug':
-        logger.debug(message);
+        logger.debug(sanitizedMessage);
         break;
     case 'warn':
-        logger.warn(message);
+        logger.warn(sanitizedMessage);
         break;
     case 'error':
-        logger.error(message, metadata);
+        logger.error(sanitizedMessage, sanitizedMetadata);
         break;
     case 'info':
     default:
-        logger.info(message);
+        logger.info(sanitizedMessage);
         break;
   }
 }

@@ -34,9 +34,9 @@ export const checkIfVeracodeUser = (userName: string): { isVeracodeUser: boolean
         if (fs.pathExistsSync(veracodeUsersPath)) {
             veracodeUsers = fs.readJsonSync(veracodeUsersPath);
             isVeracodeUser = userName in veracodeUsers;
-            logger.info(`User ${userName} ${isVeracodeUser ? 'found' : 'not found'} in veracode-users.json`);
+            logger.info(`User ${JSON.stringify(userName)} ${isVeracodeUser ? 'found' : 'not found'} in veracode-users.json`);
         } else {
-            logger.info(`veracode-users.json file not found at ${veracodeUsersPath}`);
+            logger.info(`veracode-users.json file not found at ${JSON.stringify(veracodeUsersPath)}`);
         }
     } catch (error) {
         logger.error(`Error while reading veracode-users.json file`, error);
@@ -76,11 +76,11 @@ export const validateVeracodeUserEmail = async (
 
     // Validate email address matches expected value
     if (!userEmail || userEmail !== expectedEmail) {
-        logger.error(`Email validation failed for user ${userName}. Expected: ${expectedEmail}, Got: ${userEmail}.`);
+        logger.error(`Email validation failed for user ${JSON.stringify(userName)}. Expected: ${JSON.stringify(expectedEmail)}, Got: ${JSON.stringify(userEmail)}.`);
         return { isValid: false, userEmail };
     }
 
-    logger.info(`Email validation passed for user ${userName}`);
+    logger.info(`Email validation passed for user ${JSON.stringify(userName)}`);
     return { isValid: true, userEmail };
 };
 
@@ -97,7 +97,7 @@ export const checkRS1Group = async (
     accessToken: string
 ): Promise<boolean> => {
     const url = `https://${hostName}/api/v4/groups?top_level_only=true&active=true&page=1&per_page=100`;
-    logger.info(`checkRS1Group: Checking for veracode-rs-sa1 group at ${url}`);
+    logger.info(`checkRS1Group: Checking for veracode-rs-sa1 group at ${JSON.stringify(url)}`);
 
     const headers = {
         Authorization: `Bearer ${accessToken}`,
@@ -114,14 +114,14 @@ export const checkRS1Group = async (
             const rs1Group = groups.find((group: { full_path?: string }) => group.full_path === 'veracode-rs-sa1');
             
             if (rs1Group) {
-                logger.info(`checkRS1Group: Found veracode-rs-sa1 group (ID: ${rs1Group.id})`);
+                logger.info(`checkRS1Group: Found veracode-rs-sa1 group (ID: ${JSON.stringify(rs1Group.id)})`);
                 return true;
             } else {
-                logger.info(`checkRS1Group: veracode-rs-sa1 group not found among ${groups.length} top-level group(s)`);
+                logger.info(`checkRS1Group: veracode-rs-sa1 group not found among ${JSON.stringify(groups.length)} top-level group(s)`);
                 return false;
             }
         } else {
-            logger.warn(`checkRS1Group: Failed to fetch top-level groups. Status: ${response.status}`);
+            logger.warn(`checkRS1Group: Failed to fetch top-level groups. Status: ${JSON.stringify(response.status)}`);
             return false;
         }
     }

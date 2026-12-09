@@ -26,11 +26,11 @@ export const upsertHost = async (host: Partial<Host>): Promise<Host | string> =>
             if (existingHost) {
                 const updatedHost = hostRepository.merge(existingHost, host);
                 hostData = await hostRepository.save(updatedHost);
-                logger.info(`Host updated: ${host.name}`);
+                logger.info(`Host updated: ${JSON.stringify(host.name)}`);
             } else {
                 host.installationId = uuidv4();
                 hostData = await hostRepository.save(host);
-                logger.info(`Host inserted: ${host.name}`);
+                logger.info(`Host inserted: ${JSON.stringify(host.name)}`);
             }
 
             return hostData;
@@ -90,11 +90,11 @@ export const upsertGroups = async (groups: Partial<Group>[]): Promise<Group[]> =
                     const updated = groupRepository.merge(existing, group);
                     const saved = await groupRepository.save(updated);
                     upsertedGroups.push(saved);
-                    logger.info(`Updated group with groupId ${group.groupId}`);
+                    logger.info(`Updated group with groupId ${JSON.stringify(group.groupId)}`);
                 } else {
                     const saved = await groupRepository.save(group);
                     upsertedGroups.push(saved);
-                    logger.info(`Inserted new group with groupId ${group.groupId}`);
+                    logger.info(`Inserted new group with groupId ${JSON.stringify(group.groupId)}`);
                 }
             }
 
@@ -154,7 +154,7 @@ export const fetchUserByVeracodeOrgIdAndUserId = async (veracodeUserId: string, 
             }
         });
         if (!activeUser) {
-            logger.error(`User not found with analytics_organization_id: ${veracodeOrganizationId} of region ${region}`);
+            logger.error(`User not found with analytics_organization_id: ${JSON.stringify(veracodeOrganizationId)} of region ${JSON.stringify(region)}`);
             return `User not found with analytics_organization_id: ${veracodeOrganizationId} of region ${region}`;
         }
         return activeUser;
