@@ -14,5 +14,5 @@ PRINCIPAL_SECRET_OR_PUBLIC_KEY=secret
 MONGO_DB_URL=mongodb://127.0.0.1:27017
 # example for secured DB
 # MONGO_DB_URL=mongodb://<user>:<pw>@127.0.0.1:27017?authMechanism=DEFAULT&authSource=admin
-MONGO_DB_NAME=gitlabIntegration
+MONGO_DB_NAME=gitlabIntegrationtest
 ```
